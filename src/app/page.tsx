@@ -1,65 +1,119 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Bot, Zap, Code2, ArrowRight, Terminal } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-[#050505] text-white overflow-hidden relative selection:bg-purple-500/30">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full z-50 flex items-center justify-between px-6 py-4 md:px-12 bg-transparent backdrop-blur-sm">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
+            <Bot className="w-5 h-5 text-white" />
+          </div>
+          <span className="font-semibold text-lg tracking-tight">Autonomous <span className="text-muted-foreground">AI</span></span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="flex items-center gap-6 text-sm font-medium">
+          <Link href="#" className="hover:text-indigo-400 transition-colors">Research</Link>
+          <Link href="#" className="hover:text-indigo-400 transition-colors">Documentation</Link>
+          <Button variant="secondary" className="bg-[#1A1A1A] hover:bg-[#252525] text-white border border-[#333] rounded-md h-9 px-4">
+            Sign In
+          </Button>
         </div>
-      </main>
+      </nav>
+
+      {/* Background Gradients */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-purple-900/20 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-indigo-900/10 blur-[100px] rounded-full pointer-events-none" />
+
+      <div className="relative z-10 flex flex-col items-center justify-center pt-32 pb-20 px-4">
+
+        {/* Version Badge */}
+        <div className="mb-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#110C1D] border border-purple-500/30 text-xs font-medium text-purple-300 shadow-[0_0_15px_rgba(168,85,247,0.15)]">
+            <Zap className="w-3 h-3 fill-purple-300" />
+            V2.0 AUTONOMOUS ENGINEERING ENGINE
+          </div>
+        </div>
+
+        {/* Hero Title */}
+        <h1 className="text-center text-6xl md:text-8xl font-bold tracking-tight mb-6 leading-[1.1]">
+          Autonomous<br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-400">
+            AI Software Team
+          </span>
+        </h1>
+
+        {/* Subtitle */}
+        <p className="text-center text-lg text-zinc-400 max-w-2xl mb-12 leading-relaxed">
+          A Lovable-style AI app builder powered by an autonomous software engineering team. From planning to deployment, fully automated.
+        </p>
+
+        {/* Input Card */}
+        <div className="w-full max-w-3xl relative group">
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-500/20 to-indigo-500/20 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-1000"></div>
+          <div className="relative bg-[#0A0A0A] border border-[#1F1F1F] rounded-2xl p-4 shadow-2xl">
+            <div className="min-h-[200px] relative">
+              <Textarea
+                placeholder="Describe the application you want to build..."
+                className="w-full h-full min-h-[180px] bg-transparent border-none resize-none text-lg text-zinc-300 placeholder:text-zinc-600 focus-visible:ring-0 p-4"
+              />
+            </div>
+
+            <div className="flex items-center justify-between border-t border-[#1F1F1F] pt-4 mt-2 px-2">
+              <div className="flex gap-4 text-xs text-zinc-500 font-mono">
+                <span className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#151515]">
+                  <Code2 className="w-3 h-3" /> Next.js 15
+                </span>
+                <span className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#151515]">
+                  <Zap className="w-3 h-3" /> High Performance
+                </span>
+              </div>
+              <Link href="/workspace">
+                <Button className="bg-zinc-100 hover:bg-white text-black font-medium rounded-lg px-4 py-2 flex items-center gap-2 transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                  Build with AI Team
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Features Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl w-full mt-24">
+          <FeatureCard
+            icon={<Bot className="w-6 h-6 text-purple-400" />}
+            title="Autonomous Planning"
+            description="Agents collaborate to architect your solution before writing a single line of code."
+          />
+          <FeatureCard
+            icon={<Zap className="w-6 h-6 text-indigo-400" />}
+            title="Self-Healing Tests"
+            description="Integrated testers and debuggers catch and fix issues in real-time."
+          />
+          <FeatureCard
+            icon={<Terminal className="w-6 h-6 text-blue-400" />}
+            title="Transparent Logs"
+            description="Complete visibility into every decision made by the autonomous team."
+          />
+        </div>
+      </div>
+    </main>
+  );
+}
+
+function FeatureCard({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) {
+  return (
+    <div className="p-6 rounded-2xl bg-[#0A0A0A] border border-[#1F1F1F] hover:border-purple-500/20 transition-colors group">
+      <div className="w-12 h-12 rounded-lg bg-[#110C1D] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+        {icon}
+      </div>
+      <h3 className="text-xl font-semibold mb-2 text-zinc-100">{title}</h3>
+      <p className="text-zinc-500 leading-relaxed text-sm">
+        {description}
+      </p>
     </div>
   );
 }
